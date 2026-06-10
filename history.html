@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zamalek History</title>
+    <link rel="stylesheet" href="1.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /*  التدرج + الخلفية */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url("./الصور/رقم 1.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            /* الكلام ابيض عشان يبان على الخلفية */
+            color: white;
+        }
+
+        .history-content {
+            color: black;
+            background: rgba(255, 255, 255, 0.85);
+            margin: 40px;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .history-content h1,
+        .history-content h2,
+        .history-content p,
+        .history-content ul,
+        .history-content li {
+            color: black;
+        }
+
+        .back-btn {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        header a,
+        header li a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!--  صوت الكليك -->
+<audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+<header>
+    <a href="index.html" class="logo">𝔃𝓪𝓶𝓪𝓵𝓮𝓴</a>
+
+    <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./songs.html">song</a></li>
+        <li><a href="./game.html">game</a></li>
+        <li><a href="history.html">History</a></li>
+    </ul>
+</header>
+
+<div class="history-content">
+
+    <h1>🏆 Zamalek SC History</h1>
+
+    <p>
+        Zamalek Sporting Club is one of the oldest and most successful clubs in Africa.
+        It was founded in 1911 and has a rich history full of achievements.
+    </p>
+
+    <h2>📜 Historical Facts</h2>
+    <ul>
+        <li>✔ Founded: 1911</li>
+        <li>✔ Based in Cairo, Egypt</li>
+        <li>✔ One of the most decorated African clubs</li>
+        <li>✔ Famous rivalry with Al Ahly</li>
+    </ul>
+
+    <h2>👔 Famous Coaches</h2>
+    <ul>
+        <li>✔ Jesualdo Ferreira</li>
+        <li>✔ Manuel Cajuda</li>
+        <li>✔ Patrice Carteron</li>
+        <li>✔ José Peseiro</li>
+    </ul>
+
+    <br><br>
+
+    <a href="./index.html" class="back-btn">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+<!--  JavaScript -->
+<script>
+let clickSound = document.getElementById("clickSound");
+
+document.addEventListener("click", function () {
+    clickSound.currentTime = 0;
+    clickSound.play();
+});
+</script>
+
+</body>
+
+</html>

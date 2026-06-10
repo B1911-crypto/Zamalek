@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zamalek Songs</title>
+    <link rel="stylesheet" href="1.css">
+
+    <!-- الإضافة الوحيدة هنا -->
+    <style>
+        .history-content,
+        .history-content h1,
+        .history-content h2,
+        .history-content p,
+        .history-content a {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<!--  صوت الكليك -->
+<audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+<header>
+    <a href="./index.html" class="logo">𝔃𝓪𝓶𝓪𝓵𝓴</a>
+
+    <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="./game.html">game</a></li>
+        <li><a href="songs.html">Songs</a></li>
+    </ul>
+</header>
+
+<div class="history-content">
+
+    <h1>🎶 Zamalek Songs</h1>
+
+    <p>Play your favorite Zamalek chants 👇</p>
+
+    <h2>🔥 Song 1</h2>
+    <audio controls class="song">
+        <source src="./الصور/04_-_Zamlkawy_Ana.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2>🔥 Song 2</h2>
+    <audio controls class="song">
+        <source src="./الصور/dNCzseYuyN8.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2>🔥 Song 3</h2>
+    <audio controls class="song">
+        <source src="./الصور/GxDZR8A3QPM.mp3" type="audio/mpeg">
+    </audio>
+
+    <br><br>
+
+    <a href="./index.html" class="back-btn">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+let audios = document.querySelectorAll(".song");
+
+audios.forEach(audio => {
+    audio.addEventListener("play", () => {
+        audios.forEach(other => {
+            if (other !== audio) {
+                other.pause();
+                other.currentTime = 0;
+            }
+        });
+    });
+});
+
+let clickSound = document.getElementById("clickSound");
+
+document.addEventListener("click", function () {
+    clickSound.currentTime = 0;
+    clickSound.play();
+});
+</script>
+
+</body>
+</html>

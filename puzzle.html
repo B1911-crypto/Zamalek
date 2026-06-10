@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zamalek Puzzle Game</title>
+
+    <style>
+        body{
+            margin: 0;
+            background: black;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1{
+            margin-top: 20px;
+        }
+
+        p{
+            font-size: 18px;
+        }
+
+        select{
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .grid{
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .piece{
+            background-size: 300px 300px;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .selected{
+            border: 3px solid red;
+            transform: scale(1.05);
+        }
+
+        #msg{
+            font-size: 24px;
+            margin-top: 10px;
+            color: lime;
+        }
+
+        button{
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            transform: scale(1.05);
+        }
+
+        .back-home{
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- صوت الكليك -->
+<audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+<h1>🧩 Zamalek Puzzle Game</h1>
+
+<p>Select a Player 👇</p>
+
+<select id="imgSelect" onchange="changeImage()">
+
+    <option value="./الصور/الونش.jpg">El Wensh</option>
+    <option value="./الصور/فتوح.jfif">Fatoh</option>
+    <option value="./الصور/عواد.jpg">Awad</option>
+    <option value="./الصور/منسي.webp">Mansy</option>
+    <option value="./الصور/صبحي.jpg">Sobhi</option>
+    <option value="./الصور/السعيد.jpg">El-Saeed</option>
+    <option value="./الصور/عبمجيد.jpg">Abdel-Meguid</option>
+    <option value="./الصور/الدباغ.jfif">El-Dabbagh</option>
+    <option value="./الصور/بيزيرا.jpeg">Bezera</option>
+
+</select>
+
+<div class="grid" id="grid"></div>
+
+<h2 id="msg"></h2>
+
+<button onclick="shuffle()">🔄 Restart Game</button>
+
+<script>
+
+let grid = document.getElementById("grid");
+let msg = document.getElementById("msg");
+let select = document.getElementById("imgSelect");
+
+let tiles = [];
+let selected = null;
+let currentImage = select.value;
+
+for(let i=0;i<9;i++){
+    tiles.push(i);
+}
+
+function draw(){
+
+    grid.innerHTML = "";
+
+    tiles.forEach((val, index) => {
+
+        let div = document.createElement("div");
+        div.classList.add("piece");
+
+        let row = Math.floor(val / 3);
+        let col = val % 3;
+
+        div.style.backgroundImage = `url(${currentImage})`;
+        div.style.backgroundPosition = `-${col * 100}px -${row * 100}px`;
+
+        if(selected === index){
+            div.classList.add("selected");
+        }
+
+        div.onclick = () => selectTile(index);
+
+        grid.appendChild(div);
+    });
+
+    checkWin();
+}
+
+function selectTile(index){
+
+    if(selected === null){
+        selected = index;
+    } else {
+        swap(selected, index);
+        selected = null;
+    }
+
+    draw();
+}
+
+function swap(a, b){
+    let temp = tiles[a];
+    tiles[a] = tiles[b];
+    tiles[b] = temp;
+}
+
+function shuffle(){
+
+    tiles = [0,1,2,3,4,5,6,7,8];
+
+    for(let i=0;i<50;i++){
+        let r1 = Math.floor(Math.random()*9);
+        let r2 = Math.floor(Math.random()*9);
+        swap(r1, r2);
+    }
+
+    selected = null;
+    msg.innerHTML = "";
+
+    draw();
+}
+
+function checkWin(){
+
+    let win = tiles.every((v,i)=> v === i);
+
+    if(win){
+        msg.innerHTML = "🏆 You Win! Zamalek Legend!";
+    }
+}
+
+function changeImage(){
+    currentImage = select.value;
+    shuffle();
+}
+
+shuffle();
+
+/* صوت الكليك */
+let clickSound = document.getElementById("clickSound");
+
+document.addEventListener("click", function () {
+    clickSound.currentTime = 0;
+    clickSound.play();
+});
+
+</script>
+
+<a href="index.html" class="back-home">⬅ Back to Home</a>
+
+</body>
+</html>

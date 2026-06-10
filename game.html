@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zamalek Game</title>
+    <link rel="stylesheet" href="1.css">
+
+    <style>
+        body {
+            color: black;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .correct {
+            background-color: green;
+            color: white;
+        }
+
+        .wrong {
+            background-color: red;
+            color: white;
+        }
+
+        /* التايم أصفر */
+        #timer {
+            font-size: 20px;
+            color: yellow;
+        }
+
+        .restartBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: black;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .restartBtn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* كل النصوص أسود */
+        h1, h2, h3, p {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- صوت الكليك -->
+<audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+<header>
+    <a href="./index.html" class="logo">𝔃𝓪𝓶𝓪𝓵𝓮𝓴</a>
+
+    <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="songs.html">Songs</a></li>
+        <li><a href="game.html">Game</a></li>
+    </ul>
+</header>
+
+<!-- الأصوات -->
+<audio id="correctSound">
+    <source src="./الصور/correct sound.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wrongSound">
+    <source src="./الصور/wrong sound.mp3" type="audio/mpeg">
+</audio>
+
+<div class="history-content">
+
+    <h1>🎮 Zamalek Quiz Game</h1>
+
+    <h3 id="timer">⏱️ Time: 10</h3>
+
+    <h2 id="question"></h2>
+
+    <div id="answers"></div>
+
+    <h2 id="result"></h2>
+
+    <div id="imageBox"></div>
+
+    <h3 id="score">Score: 0 / 0</h3>
+
+    <button class="restartBtn" onclick="restartGame()">🔄 Restart Game</button>
+
+</div>
+
+<script>
+
+let questions = [
+    {
+        q: "A fast striker who presses hard and creates constant danger in attack.",
+        options: ["Mansy", "Fatoh", "El-Wensh"],
+        answer: "Mansy",
+        img: "./الصور/منسي.webp"
+    },
+    {
+        q: "An attacking full-back known for powerful runs and accurate crosses.",
+        options: ["Fatoh", "Awad", "El-Saeed"],
+        answer: "Fatoh",
+        img: "./الصور/فتوح.jfif"
+    },
+    {
+        q: "A strong defender who leads the backline with confidence and authority.",
+        options: ["El-Wensh", "Mansy", "Sobhi"],
+        answer: "El-Wensh",
+        img: "./الصور/الونش.jpg"
+    },
+    {
+        q: "A reliable goalkeeper with sharp reflexes and great shot stopping.",
+        options: ["Awad", "Fatoh", "El-Dabbagh"],
+        answer: "Awad",
+        img: "./الصور/عواد.jpg"
+    },
+    {
+        q: "When was Zamalek SC founded?",
+        options: ["1911", "1920", "1907"],
+        answer: "1911",
+        img: "./الصور/رقم 1.jpg"
+    },
+    {
+        q: "Who founded Zamalek SC?",
+        options: ["George Merzbach", "Hussein Hegazi", "Saleh Selim"],
+        answer: "George Merzbach",
+        img: "./الصور/merzbach.jpg.jfif"
+    }
+];
+
+let current = 0;
+let score = 0;
+let time = 10;
+let timer;
+let total = questions.length;
+
+let questionEl = document.getElementById("question");
+let answersEl = document.getElementById("answers");
+let resultEl = document.getElementById("result");
+let scoreEl = document.getElementById("score");
+let imageBox = document.getElementById("imageBox");
+let timerEl = document.getElementById("timer");
+
+let correctSound = document.getElementById("correctSound");
+let wrongSound = document.getElementById("wrongSound");
+
+function startTimer(){
+    time = 10;
+    timerEl.innerHTML = "⏱️ Time: " + time;
+
+    timer = setInterval(() => {
+        time--;
+        timerEl.innerHTML = "⏱️ Time: " + time;
+
+        if(time === 0){
+            clearInterval(timer);
+            resultEl.innerHTML = "⏰ Time's up!";
+            resultEl.style.color = "orange";
+
+            setTimeout(() => {
+                nextQuestion();
+            }, 1500);
+        }
+    },1000);
+}
+
+function loadQuestion(){
+
+    clearInterval(timer);
+    startTimer();
+
+    let q = questions[current];
+
+    questionEl.innerHTML = q.q;
+    answersEl.innerHTML = "";
+    resultEl.innerHTML = "";
+    imageBox.innerHTML = "";
+
+    q.options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerHTML = opt;
+
+        btn.onclick = () => checkAnswer(btn, opt);
+
+        answersEl.appendChild(btn);
+    });
+
+    scoreEl.innerHTML = "Score: " + score + " / " + total;
+}
+
+function checkAnswer(button, answer){
+
+    clearInterval(timer);
+
+    let q = questions[current];
+    let buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    if(answer === q.answer){
+        button.classList.add("correct");
+
+        resultEl.innerHTML = "🎉 Correct!";
+        resultEl.style.color = "black";
+
+        score++;
+
+        correctSound.pause();
+        correctSound.currentTime = 0;
+        correctSound.play();
+
+    } else {
+        button.classList.add("wrong");
+
+        resultEl.innerHTML = "❌ Wrong! " + q.answer;
+        resultEl.style.color = "black";
+
+        wrongSound.pause();
+        wrongSound.currentTime = 0;
+        wrongSound.play();
+    }
+
+    imageBox.innerHTML = `
+        <img src="${q.img}" style="width:200px;margin-top:10px;border-radius:10px;">
+    `;
+
+    scoreEl.innerHTML = "Score: " + score + " / " + total;
+
+    setTimeout(() => {
+        nextQuestion();
+    }, 1500);
+}
+
+function nextQuestion(){
+    current++;
+
+    if(current < questions.length){
+        loadQuestion();
+    } else {
+        questionEl.innerHTML = "🏆 Finished!";
+        answersEl.innerHTML = "";
+        resultEl.innerHTML = "Final Score: " + score + " / " + total;
+
+        imageBox.innerHTML = "";
+
+        if(score === total){
+            resultEl.innerHTML += "<br>🔥 You are a Zamalek Legend!";
+        }
+    }
+}
+
+function restartGame(){
+    current = 0;
+    score = 0;
+    loadQuestion();
+}
+
+loadQuestion();
+
+//  صوت الكليك
+let clickSound = document.getElementById("clickSound");
+
+document.addEventListener("click", function () {
+    clickSound.currentTime = 0;
+    clickSound.play();
+});
+
+</script>
+
+</body>
+</html>

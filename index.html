@@ -1,0 +1,315 @@
+<!-- رب اشرح لي صدري و يسر لي امري -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zamalek</title>
+    <link rel="stylesheet" href="1.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .more-info {
+            text-align: center;
+            color: white;
+            margin: 50px 0;
+            font-size: 18px;
+        }
+
+        .more-info a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .more-info a:hover {
+            background: white;
+            color: black;
+        }
+
+        /* تأثير الكلام */
+        .roqia p {
+            transition: 0.4s ease;
+            cursor: pointer;
+        }
+
+        .roqia p:hover {
+            transform: scale(1.1) translateY(-5px);
+            text-shadow:
+                0 0 5px rgb(2, 0, 0),
+                0 0 15px #050000,
+                0 0 30px #030000;
+            color: #0a0000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- صوت الكليك -->
+    <audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+    <div class="basma">
+
+        <!-- Navbar -->
+        <header>
+            <a href="#" class="logo">𝙗𝙚𝙣𝙩-𝙚𝙡𝙯𝙖𝙢𝙖𝙡𝙚𝙠</a>
+
+            <ul>
+                <li><a href="#">𝕳𝖔𝖒𝖊</a></li>
+                <li><a href="#" id="openVideoLink">𝖛𝖎𝖉𝖊𝖔</a></li>
+                <li><a href="#photos">𝖕𝖍𝖔𝖙𝖔𝖘</a></li>
+                <li><a href="#wiki">𝖆𝖇𝖔𝖚𝖙</a></li>
+                <li><a href="history.html">𝖍𝖎𝖘𝖙𝖔𝖗𝖞</a></li>
+                <li><a href="songs.html">𝖘𝖔𝖓𝖌𝖘</a></li>
+                <li><a href="game.html">𝖌𝖆𝖒𝖊</a></li>
+                <li><a href="./puzzle.html">𝖕𝖚𝖟𝖟𝖑𝖊 𝖌𝖆𝖒𝖊</a></li>
+                <li><a href="./about.html">𝖆𝖇𝖔𝖚𝖙 𝖒𝖊</a></li>
+            </ul>
+        </header>
+
+        <!-- النص -->
+        <div class="roqia">
+            <h2>𝓩𝓪𝓶𝓪𝓵𝓮𝓴</h2>
+
+            <p>
+                Zamalek SC is not just a club; it’s a legacy of pride,
+                passion, and greatness. <br><br>
+
+                Zamalek’s white jersey shines with history, honor,
+                and unforgettable victories. <br><br>
+
+                Supporting Zamalek means believing in strength,
+                loyalty, and champions’ spirit. <br><br>
+
+                From Cairo to the world, Zamalek’s name echoes with pride.
+                <br><br>
+
+                Zamalek is where talent meets ambition and legends are born.
+                <br><br>
+
+                Zamalek doesn’t just play football; it creates moments
+                that live forever.
+            </p>
+
+            <!-- زر الفيديو -->
+            <button id="openVideo">Watch Fans 🎥</button>
+
+            <!-- Popup الفيديو -->
+            <div class="popup" id="videoPopup">
+                <div class="popup-content">
+                    <span id="closeVideo">&times;</span>
+
+                    <video id="myVideo">
+                        <source src="./الصور/Download.mp4" type="video/mp4">
+                    </video>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- الجاليري -->
+        <div class="gallery" id="photos">
+
+            <div class="card" data-name="Bezera" data-desc="🎂 Age: 22 years old 
+                🌍 Nationality: Brazilian 
+                ⚽ Position: Right Winger">
+                <img src="./الصور/بيزيرا.jpeg">
+                <h3>⚽️ Bezera</h3>
+                <p>A creative winger with exceptional vision and smart decision-making.</p>
+            </div>
+
+            <div class="card" data-name="Mansy" data-desc="🎂 Age: 29 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Striker">
+                <img src="./الصور/منسي.webp">
+                <h3>⚽️ Mansy</h3>
+                <p>A fast striker who presses hard and creates constant danger in attack.</p>
+            </div>
+
+            <div class="card" data-name="Fatoh" data-desc="🎂 Age: 28 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Left Back">
+                <img src="./الصور/فتوح.jfif">
+                <h3>⚽️ Fatoh</h3>
+                <p>An attacking full-back known for powerful runs and accurate crosses.</p>
+            </div>
+
+            <div  class="card" data-name="Al-Saeed" data-desc="🎂 Age: 40 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Midfielder">
+                <img src="./الصور/السعيد.jpg">
+                <h3>⚽️ Al-Saeed</h3>
+                <p>A midfield leader with experience, calmness, and perfect passing control.</p>
+            </div>
+
+            <div class="card" data-name="El-Wensh" data-desc="🎂 Age: 30 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Center back">
+                <img src="./الصور/الونش.jpg">
+                <h3>⚽️ El-Wensh</h3>
+                <p>A strong defender who leads the backline with confidence and authority.</p>
+            </div>
+
+            <div class="card" data-name="Abdel-Meguid" data-desc="🎂 Age: 25 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Center back">
+                <img src="./الصور/عبمجيد.jpg">
+                <h3>⚽️ Abdel-Meguid</h3>
+                <p>A sharp forward with great positioning and finishing ability inside the box.</p>
+            </div>
+
+            <div class="card" data-name="El-Dabbagh" data-desc="🎂 Age: 27 years old 
+                🌍 Nationality: Palestinian
+                ⚽ Position: Striker">
+                <img src="./الصور/الدباغ.jfif">
+                <h3>⚽️ El-Dabbagh</h3>
+                <p>A striker with quick reactions and strong goal-scoring instinct.</p>
+            </div>
+
+            <div class="card" data-name="Sobhi" data-desc="🎂 Age: 26 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Goalkeeper">
+                <img src="./الصور/صبحي.jpg">
+                <h3>⚽️ Sobhi</h3>
+                <p>A reliable goalkeeper who brings stability and confidence to the defense.</p>
+            </div>
+
+            <div class="card" data-name="Awad" data-desc="🎂 Age: 33 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Goalkeeper">
+                <img src="./الصور/عواد.jpg">
+                <h3>⚽️ Awad</h3>
+                <p>A goalkeeper with sharp reflexes and excellent shot-stopping ability.</p>
+            </div>
+
+            <div class="card" data-name="El-Mehdi" data-desc="🎂 Age: 40 years old 
+                🌍 Nationality: Egyptian 
+                ⚽ Position: Goalkeeper">
+                <img src="./الصور/المهدي.jfif">
+                <h3>⚽️ El-Mehdi</h3>
+                <p>🧤 A calm and reliable goalkeeper with quick reflexes.</p>
+            </div>
+
+        </div>
+
+        <!-- آخر الصفحة -->
+        <div class="more-info" id="wiki">
+            <p>
+                𝕀𝕗 𝕪𝕠𝕦 𝕨𝕒𝕟𝕥 𝕞𝕠𝕣𝕖 𝕚𝕟𝕗𝕠𝕣𝕞𝕒𝕥𝕚𝕠𝕟 𝕒𝕓𝕠𝕦𝕥 ℤ𝕒𝕞𝕒𝕝𝕖𝕜 𝕊ℂ, 𝕔𝕝𝕚𝕔𝕜
+                𝕓𝕖𝕝𝕠𝕨:
+            </p>
+
+            <a href="https://en.wikipedia.org/wiki/Zamalek_SC" target="_blank">
+                👉 Visit Wikipedia Page
+            </a>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    
+<!-- Player Popup -->
+<div class="popup" id="playerPopup">
+    <div class="popup-content">
+        <span id="closePlayer">&times;</span>
+        <h2 id="playerName"></h2>
+        <p id="playerDesc"></p>
+    </div>
+</div>
+
+<script>
+let openBtn = document.getElementById("openVideo");
+let openLink = document.getElementById("openVideoLink");
+let popup = document.getElementById("videoPopup");
+let closeBtn = document.getElementById("closeVideo");
+let video = document.getElementById("myVideo");
+
+let clickSound = document.getElementById("clickSound");
+
+let cards = document.querySelectorAll(".card");
+let playerPopup = document.getElementById("playerPopup");
+let playerName = document.getElementById("playerName");
+let playerDesc = document.getElementById("playerDesc");
+let closePlayer = document.getElementById("closePlayer");
+
+
+// Video functions
+function openVideo() {
+    popup.style.display = "flex";
+    video.currentTime = 0;
+    video.play();
+}
+
+function closeVideo() {
+    popup.style.display = "none";
+    video.pause();
+}
+
+openBtn.onclick = openVideo;
+
+openLink.onclick = (e) => {
+    e.preventDefault();
+    openVideo();
+};
+
+closeBtn.onclick = closeVideo;
+
+popup.onclick = (e) => {
+    if (e.target === popup) closeVideo();
+};
+
+// Cards click
+cards.forEach(card => {
+    card.onclick = () => {
+
+        let name = card.getAttribute("data-name");
+        let desc = card.getAttribute("data-desc");
+        let soundId = card.getAttribute("data-sound");
+
+       
+        playerName.textContent = name;
+        playerDesc.textContent = desc;
+
+        playerPopup.style.display = "flex";
+    };
+});
+
+closePlayer.onclick = () => {
+    playerPopup.style.display = "none";
+
+};
+
+// Close popup by clicking outside
+playerPopup.onclick = (e) => {
+    if (e.target === playerPopup) {
+        playerPopup.style.display = "none";
+
+        if (currentSound) {
+            currentSound.pause();
+            currentSound.currentTime = 0;
+        }
+    }
+};
+
+// click sound 
+document.querySelectorAll("button, .card, a").forEach(el => {
+    el.addEventListener("click", () => {
+        clickSound.currentTime = 0;
+        clickSound.play();
+    });
+});
+
+</script>
+
+</body>
+</html>

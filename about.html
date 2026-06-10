@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>About us</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+
+            background-image: url("./الصور/تيفو كابتن ماجد.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+            width: 300px;
+
+            transition: 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px red, 0 0 50px red;
+            border: 2px solid red;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            margin: 10px 0;
+        }
+
+        p {
+            color: #ccc;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .logo:hover {
+            color: black;
+            text-shadow: 0 0 10px black, 0 0 20px black;
+            transform: scale(1.1);
+        }
+
+        /* علامة إن فيه صوت */
+        .music-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: red;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* أيقونة الصوت */
+        .music-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- صوت الكليك -->
+<audio id="clickSound" src="./الصور/click sound.mp3" preload="auto"></audio>
+
+<!-- صوت الأغنية -->
+<audio id="songSound" src="./الصور/اغنية انا جمبك للزمالك.mp3" preload="auto"></audio>
+
+<a href="./index.html" class="logo">🏠 Home</a>
+
+<div class="card" id="myCard">
+
+    <!--  علامة عشان اعرف ان في صوت هنا-->
+    <div class="music-badge">🎵 Click to play music</div>
+
+    <!-- أيقونة --> 
+    <div class="music-icon">🔊</div>
+
+    <img src="./الصور/تيفو كابتن ماجد.jpg" alt="My Photo">
+
+    <h1>𝙕𝙖𝙢𝙖𝙡𝙠𝙖𝙬𝙮𝙖</h1>
+
+    <p>👩‍💻 I built this website</p>
+    <p>Zamalek Fan Website ❤️</p>
+
+</div>
+
+<script>
+let clickSound = document.getElementById("clickSound");
+let songSound = document.getElementById("songSound");
+let card = document.getElementById("myCard");
+
+// صوت الكليك
+document.addEventListener("click", function () {
+    clickSound.currentTime = 0;
+    clickSound.play();
+});
+
+// عشان الاغنية تشتغل لما اضغط على الكارت
+card.addEventListener("click", function () {
+    songSound.currentTime = 0;
+    songSound.play();
+});
+</script>
+
+</body>
+</html>

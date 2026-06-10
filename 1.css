@@ -1,0 +1,357 @@
+body{
+    margin: 0;
+    background-image: linear-gradient(pink,rgba(128, 128, 128, 0.281));
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+a{
+    color:white;
+    text-decoration:none;
+}
+.basma{
+    background-image: linear-gradient(pink,rgba(128, 128, 128, 0.226)),
+    url(./الصور/رقم\ 1.jpg)
+    ;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+}
+header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+.logo{
+    font-size: 30px;
+    text-transform: uppercase;
+}
+ul{
+    width: 60%;
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+}
+ul a{
+    border-bottom: 2px solid transparent ;
+}
+ul a:hover{
+    border-bottom-color: white;
+}
+.roqia{
+    color: white;
+    width: 50%;
+    
+
+}
+.roqia h2{
+    font-size: 100px;
+}
+.roqia p{
+    letter-spacing: 3px;
+    padding: 20px;
+}
+.roqia button{
+    font-size: 30px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.roqia button:hover{
+    background-color: transparent;
+    border-color: white;
+    color: white;
+}
+
+.roqia{
+    color: white;
+    transition: 0.3s;
+}
+
+.roqia:hover{
+    text-shadow: 0 0 10px red,
+                 0 0 20px red,
+                 0 0 40px red ;
+}
+.basma{
+    background-image: url("./الصور/رقم\ 1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+}
+.basma{
+    background-image:
+        radial-gradient(
+            circle at center,
+            rgba(255,255,255,0.8) 0%,
+            rgba(255,255,255,0.3) 30%,
+            rgba(255,105,180,0.4) 60%,
+            rgba(128,128,128,0.3) 100%
+        ),
+        url("./الصور/رقم\ 1.jpg");
+    
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+}
+.card{
+    width: 250px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: scale(1.05);
+}
+
+.card img{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card h3{
+    margin: 10px 0 5px;
+}
+
+.card p{
+    font-size: 14px;
+    padding: 0 10px 15px;
+}
+.card h3{
+    transition: 0.3s;
+}
+
+.card:hover h3{
+    text-shadow: 0 0 5px red ,
+                 0 0 15px red ,
+                 0 30px 25px red ;
+}
+.card:hover  p{
+    text-shadow: 0 0 5px red ,
+                 0 0 15px red ,
+                 0 30px 25px red ;
+}
+.popup{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content{
+    background: black;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.popup video{
+    width: 500px;
+    border-radius: 10px;
+}
+
+#closeVideo{
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.more-info p{
+    color: white;
+    text-shadow: 0 0 5px #a020f0,
+                 0 0 15px #a020f0,
+                 0 0 30px #a020f0,
+                 0 0 50px #a020f0;
+}
+.history-content {
+    color: white;
+    text-align: center;
+    margin-top: 120px;
+    padding: 20px;
+}
+
+.history-content p:hover,
+.history-content li:hover,
+.history-content h1:hover,
+.history-content h2:hover {
+    color: #fff;
+    text-shadow:
+        0 0 5px red,
+        0 0 10px red,
+        0 0 20px red,
+        0 0 40px red;
+    transform: scale(1.05);
+    transition: 0.3s;
+    cursor: pointer;
+}
+.back-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: white;
+    color: black;
+}
+.back-home{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 15px;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.back-home:hover{
+    background: red;
+    color: white;
+    box-shadow: 0 0 10px red;
+}
+.card {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 20px;
+    width: 250px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px red, 0 0 50px red;
+    border: 2px solid red;
+}
+#playerPopup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+#playerPopup .popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+}
+#playerDesc {
+    white-space: pre-line;
+}
+#playerPopup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(6px);
+}
+
+#playerPopup .popup-content {
+    background: linear-gradient(145deg, #111, #222);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    animation: pop 0.3s ease;
+    position: relative;
+}
+
+/* زر اللي هقفل منه */
+#closePlayer {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: red;
+}
+
+/* اسم اللاعب */
+#playerName {
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: gold;
+}
+
+/* بيانات اللاعب */
+#playerDesc {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* أنيميشن */
+@keyframes pop {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* أهم سطر عشان يظهر فوق الكل*/
+}
